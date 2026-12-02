@@ -8,7 +8,7 @@
   - Ricardo Herrera
   - Daniel Sierra
   - Pablo Vargas
-  - 
+    
 
 ## 2. Objetivo
 
