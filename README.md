@@ -3,11 +3,11 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo:3 Martes
 - Integrantes:
-  - 
-  - 
-  - 
+  - Ricardo Herrera
+  - Daniel Sierra
+  - Pablo Vargas
   - 
 
 ## 2. Objetivo
