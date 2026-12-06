@@ -21,7 +21,7 @@ comportamiento funcional.
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
 | SRP       | OrderService contiene la lógica de generación de facturas.                       | Se trasladó esta responsabilidad a InvoiceGenerator.                      | El formato de las facturas puede cambiar sin modificar OrderService.                   |
-| OCP       |                        |                       |                    |
+| OCP       | DiscountCalculator decidía el porcentaje con una cadena de if/else según el tipo de cliente; cada nuevo descuento obligaba a modificar la lógica de cálculo.                       | Se creó la interfaz DiscountPolicy y la implementación PercentageDiscount. DiscountCalculator obtiene la política del cliente desde un mapa y las nuevas políticas se agregan con register(), sin tocar finalAmount().                      | Se pueden incorporar nuevos descuentos sin modificar la lógica estable de cálculo, lo que reduce el riesgo de regresiones en REGULAR, PREMIUM y OTHER.                    |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
 | DIP       |                        |                       |                    |
