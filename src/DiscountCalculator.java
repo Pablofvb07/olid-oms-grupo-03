@@ -7,6 +7,7 @@ public class DiscountCalculator {
     public DiscountCalculator() {
         register("REGULAR", new PercentageDiscount(5));
         register("PREMIUM", new PercentageDiscount(10));
+        register("VIP", new PercentageDiscount(20));
     }
 
     public void register(String customerType, DiscountPolicy policy) {
