@@ -1,4 +1,5 @@
 public class DeferredPayment extends Payment {
-    // Deferred orders collect nothing today.
+    // Deferred payment: collects nothing now; the order is paid later.
+    @Override
     public long pay(long amountCents) { return 0; }
 }

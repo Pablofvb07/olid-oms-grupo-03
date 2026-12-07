@@ -15,6 +15,23 @@ public class SolidScenariosTest {
         check("OCP OTHER 0%", calculator.finalAmount(new Order("S3", 10000, "OTHER")) == 10000);
         check("OCP VIP 20%", calculator.finalAmount(new Order("S4", 10000, "VIP")) == 8000);
 
+        // LSP: both payment types honor the same contract (order without discount)
+        Payment[] payments = { new CreditCardPayment(), new DeferredPayment() };
+        for (Payment payment : payments) {
+            long collected = payment.pay(10000);
+            check("LSP contract " + payment.getClass().getSimpleName(),
+                    collected >= 0 && collected <= 10000);
+        }
+        OrderService service = new OrderService();
+        Order immediate = new Order("P1", 10000, "OTHER");
+        Order deferred = new Order("P2", 10000, "OTHER");
+        check("LSP CreditCardPayment collects 10000",
+                service.processOrder(immediate, new CreditCardPayment()) == 10000);
+        check("LSP DeferredPayment collects 0",
+                service.processOrder(deferred, new DeferredPayment()) == 0);
+        check("LSP immediate order stored", service.findOrder("P1") == immediate);
+        check("LSP deferred order stored", service.findOrder("P2") == deferred);
+
         System.out.println("Passed: " + passed);
     }
 }

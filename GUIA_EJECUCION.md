@@ -67,6 +67,17 @@ EMAIL: Order confirmed: A02
 
 Los importes se manejan en centavos enteros para evitar los problemas de representación binaria de `double`. El pedido A02 utiliza pago diferido: su total es $180, pero no se cobra inmediatamente.
 
+Salida esperada después de incorporar el descuento VIP (OCP):
+
+```text
+INVOICE A01 | total cents=9500 | collected cents=9500
+EMAIL: Order confirmed: A01
+INVOICE A02 | total cents=18000 | collected cents=0
+EMAIL: Order confirmed: A02
+INVOICE A03 | total cents=8000 | collected cents=8000
+EMAIL: Order confirmed: A03
+```
+
 ## 4. Compilación y ejecución de pruebas de regresión
 
 Después de compilar la aplicación, compila las pruebas:
@@ -104,6 +115,26 @@ También se imprimen las facturas y notificaciones correspondientes a los pedido
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
+### 4.1. Escenarios adicionales (SOLID)
+
+Después de compilar la aplicación, compila y ejecuta los escenarios adicionales:
+
+```sh
+javac -cp out -d out -sourcepath src test/SolidScenariosTest.java
+java -cp out SolidScenariosTest
+```
+
+| Escenario | Resultado esperado |
+|---|---|
+| OCP REGULAR 5 % | 10000 → 9500 centavos |
+| OCP PREMIUM 10 % | 10000 → 9000 centavos |
+| OCP OTHER 0 % | 10000 → 10000 centavos |
+| OCP VIP 20 % | 10000 → 8000 centavos |
+
+| LSP contrato de pago | CreditCardPayment y DeferredPayment devuelven un valor entre 0 y el monto |
+| LSP CreditCardPayment | Pedido de 10000 sin descuento → cobro inmediato 10000 |
+| LSP DeferredPayment | Pedido de 10000 sin descuento → cobro inmediato 0 |
+| LSP almacenamiento | Ambos pedidos se almacenan y se consultan correctamente |
 ## 5. Configuración inicial de Git y GitHub
 
 Realiza esta configuración una sola vez, cuando el docente haya conformado los equipos y antes de comenzar SRP. El código original debe estar sin refactorizaciones y las ocho pruebas iniciales deben ser exitosas. Cada equipo utilizará un único repositorio durante las tres sesiones.
