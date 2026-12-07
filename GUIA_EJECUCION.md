@@ -135,6 +135,9 @@ java -cp out SolidScenariosTest
 | LSP CreditCardPayment | Pedido de 10000 sin descuento → cobro inmediato 10000 |
 | LSP DeferredPayment | Pedido de 10000 sin descuento → cobro inmediato 0 |
 | LSP almacenamiento | Ambos pedidos se almacenan y se consultan correctamente |
+
+| ISP confirmaciones | `java -cp out Main` muestra EMAIL: Order confirmed: A01, A02 y A03, junto con sus facturas |
+
 ## 5. Configuración inicial de Git y GitHub
 
 Realiza esta configuración una sola vez, cuando el docente haya conformado los equipos y antes de comenzar SRP. El código original debe estar sin refactorizaciones y las ocho pruebas iniciales deben ser exitosas. Cada equipo utilizará un único repositorio durante las tres sesiones.

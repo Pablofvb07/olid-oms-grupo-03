@@ -1,7 +1,7 @@
 public class OrderService {
     private final MemoryOrderRepository repository = new MemoryOrderRepository();
     private final DiscountCalculator discounts = new DiscountCalculator();
-    private final NotificationService notifications = new EmailNotification();
+    private final EmailSender notifications = new EmailNotification();
     private final InvoiceGenerator invoices = new InvoiceGenerator();
 
     public long processOrder(Order order, Payment payment) {
