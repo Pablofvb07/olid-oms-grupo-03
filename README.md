@@ -39,10 +39,7 @@ comportamiento funcional.
 
 ## 5. Conclusión grupal
 
-Explica brevemente cuál fue la mejora de diseño más significativa
-del proyecto y por qué.
-
-Máximo 100 palabras.
+La mejora más significativa fue la aplicación de DIP. Antes, OrderService creaba y dependía directamente de MemoryOrderRepository, por lo que cambiar el almacenamiento obligaba a modificar la lógica de negocio. Al introducir la interfaz OrderRepository e inyectarla por constructor, el procesamiento de pedidos quedó desacoplado de los detalles técnicos: se demostró con ListOrderRepository, que funcionó sin cambiar una sola línea de OrderService. Esta mejora, junto con las de SRP, OCP, LSP e ISP, hace que el sistema sea más fácil de extender y probar, conservando el comportamiento original verificado por las ocho pruebas de regresión.
 
 ## 6. Instrucciones de ejecución
 
