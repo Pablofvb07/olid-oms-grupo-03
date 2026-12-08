@@ -111,6 +111,8 @@ Al finalizar correctamente, aparece:
 Passed: 8
 ```
 
+Nota: tras aplicar DIP, la prueba crea `OrderService` con `new OrderService(new MemoryOrderRepository())`. Las ocho comprobaciones y sus resultados esperados no cambiaron.
+
 También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
@@ -137,6 +139,10 @@ java -cp out SolidScenariosTest
 | LSP almacenamiento | Ambos pedidos se almacenan y se consultan correctamente |
 
 | ISP confirmaciones | `java -cp out Main` muestra EMAIL: Order confirmed: A01, A02 y A03, junto con sus facturas |
+
+| DIP repositorio en memoria | OrderService recibe MemoryOrderRepository (Main y escenarios LSP): procesa, almacena y consulta pedidos |
+| DIP repositorio alternativo | OrderService recibe ListOrderRepository sin modificar su lógica: pagos inmediato, diferido y VIP; almacenamiento y consulta correctos |
+| DIP pedido inexistente | findOrder("missing") devuelve null con ambos repositorios |
 
 ## 5. Configuración inicial de Git y GitHub
 

@@ -22,7 +22,7 @@ public class SolidScenariosTest {
             check("LSP contract " + payment.getClass().getSimpleName(),
                     collected >= 0 && collected <= 10000);
         }
-        OrderService service = new OrderService();
+        OrderService service = new OrderService(new MemoryOrderRepository());
         Order immediate = new Order("P1", 10000, "OTHER");
         Order deferred = new Order("P2", 10000, "OTHER");
         check("LSP CreditCardPayment collects 10000",
@@ -31,6 +31,22 @@ public class SolidScenariosTest {
                 service.processOrder(deferred, new DeferredPayment()) == 0);
         check("LSP immediate order stored", service.findOrder("P1") == immediate);
         check("LSP deferred order stored", service.findOrder("P2") == deferred);
+
+        // DIP: same OrderService logic with the alternative repository
+        OrderService altService = new OrderService(new ListOrderRepository());
+        Order altRegular = new Order("D1", 10000, "REGULAR");
+        Order altDeferred = new Order("D2", 20000, "PREMIUM");
+        Order altVip = new Order("D3", 10000, "VIP");
+        check("DIP alt repo immediate payment",
+                altService.processOrder(altRegular, new CreditCardPayment()) == 9500);
+        check("DIP alt repo deferred payment",
+                altService.processOrder(altDeferred, new DeferredPayment()) == 0);
+        check("DIP alt repo VIP payment",
+                altService.processOrder(altVip, new CreditCardPayment()) == 8000);
+        check("DIP alt repo stored regular order", altService.findOrder("D1") == altRegular);
+        check("DIP alt repo stored deferred order", altService.findOrder("D2") == altDeferred);
+        check("DIP alt repo stored VIP order", altService.findOrder("D3") == altVip);
+        check("DIP alt repo unknown order", altService.findOrder("missing") == null);
 
         System.out.println("Passed: " + passed);
     }
