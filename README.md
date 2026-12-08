@@ -30,12 +30,12 @@ comportamiento funcional.
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
-| Descuento VIP del 20 % | |
-| Pago inmediato y diferido | |
-| Generación de facturas y notificaciones | |
-| Funcionamiento con un repositorio alternativo | |
+| Compilación y ejecución | PASS |
+| Ocho pruebas de regresión originales | PASS |
+| Descuento VIP del 20 % | PASS |
+| Pago inmediato y diferido | PASS |
+| Generación de facturas y notificaciones | PASS |
+| Funcionamiento con un repositorio alternativo | PASS |
 
 ## 5. Conclusión grupal
 
